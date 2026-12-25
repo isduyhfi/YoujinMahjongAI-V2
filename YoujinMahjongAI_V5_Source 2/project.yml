@@ -1,0 +1,37 @@
+name: YoujinMahjongAI
+options:
+  bundleIdPrefix: com.youjin
+  deploymentTarget:
+    iOS: "16.0"
+
+targets:
+  YoujinMahjongAI:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.youjin.mahjongai
+        PRODUCT_NAME: "YoujinMahjongAI"
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_KEY_CFBundleDisplayName: "游金麻将 AI Pro MAX"
+        GENERATE_INFOPLIST_FILE: YES
+
+  YoujinMahjongAITests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+    dependencies:
+      - target: YoujinMahjongAI
+
+schemes:
+  YoujinMahjongAI:
+    build:
+      targets:
+        YoujinMahjongAI: all
+    test:
+      targets:
+        - YoujinMahjongAITests
